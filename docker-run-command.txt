@@ -1,0 +1,19 @@
+World of Games - score service (Flask) in a Docker container
+
+What it does:
+The container runs MainScores.py, a web page that shows the saved score.
+Inside the container, Flask listens on port 5000 and reads /Scores.txt (set by WOG_SCORES_FILE_PATH).
+Host port 8777 is mapped to container port 5000, so the page is at http://localhost:8777
+
+Start with Docker Compose (from the repo root):
+docker compose up -d --build
+
+Stop it:
+docker compose down
+
+The same container with plain Docker (from the repo root):
+docker build -t netzeryechezkel/wog-scores:1.0 .
+docker run --rm -d -p 8777:5000 --name wog-scores netzeryechezkel/wog-scores:1.0
+
+Stop it:
+docker stop wog-scores
