@@ -1,0 +1,14 @@
+# Keep the build context small and safe: only what the image needs is sent to Docker
+
+# The local virtual environment: the image installs its own packages from requirements.txt
+.venv/
+# Git history: not needed to run the server
+.git/
+# Python and pytest caches, in any folder
+**/__pycache__/
+.pytest_cache/
+# Real score data: the image creates its own starting /Scores.txt
+Scores.txt
+Scores.txt.tmp
+# Secrets never go into an image
+.env
