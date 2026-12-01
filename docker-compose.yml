@@ -1,0 +1,13 @@
+# Docker Compose for the score service: build, start and stop it with one command each
+# Run from the repo root: docker compose build / docker compose up / docker compose down
+
+services:
+  # The Flask score web service (MainScores.py); "scores" is our name for it
+  scores:
+    # Build from the Dockerfile in this folder; the repo root is the build context
+    build: .
+    # The full Docker Hub name (username/repository:tag), ready for a later docker push
+    image: netzeryechezkel/wog-scores:1.0
+    ports:
+      # host:container - the browser uses localhost:8777, Flask listens on 5000 inside
+      - "8777:5000"

@@ -77,4 +77,3 @@ def test_get_number_out_of_range_asks_again(monkeypatch, capsys, bad_answer):
     # Assert: exactly the range message was printed (print adds the \n)
     assert captured.out == "Please choose a number from 1 to 3.\n"
 
-

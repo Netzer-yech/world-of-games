@@ -6,3 +6,6 @@
 
 # Test runner: finds and runs the tests in tests/
 pytest==9.2.0
+
+# Browser automation for the end-to-end test (tests/e2e.py); runs from the PC, never in the image
+playwright==1.65.2

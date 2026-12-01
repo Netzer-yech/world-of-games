@@ -1,0 +1,18 @@
+# Test-run override: merged on top of docker-compose.yml, it only swaps in the test score file
+# Run from the repo root: docker compose -f docker-compose.yml -f docker-compose.test.yml up -d
+services:
+  # The same service name as in docker-compose.yml, so Compose merges these settings into it
+  scores:
+    volumes:
+      # Long syntax; the start command checks the file exists first (test -f), because
+      # Docker Desktop creates a missing source as a folder   
+      - type: bind
+        # The test data in the repo (relative to this file's folder, the repo root)
+        source: ./tests/data/test_scores.txt
+        # Covers the image's own /Scores.txt, for this container only
+        target: /Scores.txt
+        # The server only reads; the test data can never change
+        read_only: true
+        # On plain Linux Docker this also stops a missing file from becoming a folder
+        bind:
+          create_host_path: false
