@@ -198,7 +198,8 @@ Ctrl+C or Ctrl+D at any prompt ends the game with "Goodbye!".
 
 - Input is read in small, separate functions; the game logic only receives values. This keeps the logic testable.
 - Every game's `play(difficulty)` returns `True` or `False`. A round that can't be played raises `RoundCancelledError` instead.
-- Comments explain decisions (why), not Python syntax.- Money uses `Decimal`, rounded to 2 places (`ROUND_HALF_UP`). The winning interval includes both edges.
+- Comments explain decisions (why), not Python syntax.
+- Money uses `Decimal`, rounded to 2 places (`ROUND_HALF_UP`). The winning interval includes both edges.
 - The currency rate comes from `https://open.er-api.com/v6/latest/USD` (free, no key), with a 5-second timeout. Any failure returns `None`, and the round is cancelled.
 - Packages are installed in a venv, never with `sudo pip`. Versions are pinned in `requirements.txt`.
 - The brief's `Screen_cleaner` is named `screen_cleaner()`, following PEP 8's naming for functions.
